@@ -53,9 +53,21 @@ with sync_playwright() as p:
         # START at 24 confirms the game
         pg.evaluate("window.__push(['START'])")
         chk(done(pg)==1 and darts(pg)==[],f+' START confirms game')
-        # next game: dart arriving during a round break is not dropped; 24 + new dart auto-confirms
-        pg.evaluate("window.__push(Array(24).fill('S1O'))")
-        chk(len(darts(pg))==24,f+' 24 darts without CHANGE (round breaks skipped)')
+        # next game: a dart arriving during the round break is NOT scored (v0.5.44); CHANGE ends the break
+        pg.evaluate("window.__push(['S1O','S1O','S1O'])")
+        chk(len(darts(pg))==3 and pg.is_visible('#roundBreak'),f+' round 1 done, break showing')
+        pg.evaluate("window.__push(['T20','IB'])")
+        chk(len(darts(pg))==3,f+' darts during break ignored (%d)'%len(darts(pg)))
+        chk(pg.inner_text('#roundBreakIgnored')=='IGNORED 2' and pg.is_visible('#roundBreak'),f+' break stays, IGNORED 2 shown')
+        pg.wait_for_timeout(450);st=pg.evaluate("JSON.parse(localStorage.getItem('dtl-phone-v1'))")
+        chk(st['log'][-1]['play'] is False and st['log'][-1]['skip']=='break',f+' ignored dart logged as break')
+        pg.evaluate("window.__push(['CHANGE'])")
+        chk(pg.is_hidden('#roundBreak'),f+' CHANGE ends the break')
+        segs=[]
+        for r in range(7): segs+=['S1O','S1O','S1O','CHANGE']
+        pg.evaluate("s=>window.__push(s)",segs[:-1])
+        chk(len(darts(pg))==24,f+' 24 darts with CHANGE between rounds')
+        chk(pg.inner_text('#roundBreakIgnored')=='' ,f+' IGNORED resets on the next break')
         pg.evaluate("window.__push(['D20'])")
         chk(done(pg)==2 and darts(pg)==['D20'],f+' new dart after 24 auto-confirms and starts next game')
         # toggle off -> logged only

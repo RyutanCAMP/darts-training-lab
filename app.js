@@ -315,8 +315,10 @@ function dismissStartup(){const s=$('startupFx');if(s){s.style.animation='none';
 window.addEventListener('keydown',dismissStartup,{once:true});
 window.addEventListener('pointerdown',dismissStartup,{once:true});
 
-let roundBreakTicker=null;
+let roundBreakTicker=null,breakIgnored=0;
 function finishRoundBreak(){if(roundBreakTimer!==null){clearTimeout(roundBreakTimer);roundBreakTimer=null}if(roundBreakTicker!==null){clearInterval(roundBreakTicker);roundBreakTicker=null}roundBreakUntil=0;$('roundBreak').classList.add('hidden')}
+// PHONE LINK: darts that arrive during the round break (or the hat-trick fanfare) are not scored.
+function noteIgnoredHit(){breakIgnored++;const el=$('roundBreakIgnored');if(el){el.textContent='IGNORED '+breakIgnored;el.classList.remove('hidden')}}
 /* Single-shot and round achievements are deliberately separate. */
 function shotPraise(d){
  if(!d||d.segment==='MISS')return null;
@@ -367,6 +369,7 @@ function beginRoundBreak(round,score,darts=[]){
  const isSpecial=darts.length===3&&(darts.every(isBull)||score>=100);
  const box=$('roundBreak'),progress=box.querySelector('.cool-progress'),count=$('roundBreakCountdown');
  box.classList.toggle('cool-special',isSpecial);box.classList.remove('hidden');
+ breakIgnored=0;const ig=$('roundBreakIgnored');if(ig){ig.textContent='';ig.classList.add('hidden')}
  roundBreakUntil=Date.now()+ms;
  const tick=()=>{const remaining=Math.max(0,roundBreakUntil-Date.now());count.textContent=String(Math.ceil(remaining/1000));if(progress)progress.style.strokeDashoffset=String(320.44*(1-remaining/ms));if(remaining<=0)finishRoundBreak()};
  tick();roundBreakTicker=setInterval(tick,50);roundBreakTimer=setTimeout(finishRoundBreak,ms);
@@ -1103,26 +1106,25 @@ function phoneUi(){
  const n=phone.log.length,last=phone.log[n-1];
  $('phoneStatus').textContent=phoneRt.state+(on?' · 受信 '+n+'件':'');
  $('phoneLast').textContent=last?phoneSegLabel(last.seg):'—';
- $('phoneLog').textContent=n?phone.log.slice(-12).reverse().map(e=>new Date(e.at).toTimeString().slice(0,8)+'  '+phoneSegLabel(e.seg).padEnd(10)+(e.play?'  → PLAY':'')).join('\n'):'まだ届いていません'}
+ $('phoneLog').textContent=n?phone.log.slice(-12).reverse().map(e=>new Date(e.at).toTimeString().slice(0,8)+'  '+phoneSegLabel(e.seg).padEnd(10)+(e.play?'  → PLAY':e.skip==='break'?'  × 休憩中':'')).join('\n'):'まだ届いていません'}
 function phoneSetState(s){phoneRt.state=s;phoneUi()}
 /* One throw from the phone into PLAY. The phone is the source of truth, so a round break or a finished game never drops a dart. */
 function phoneApply(seg){
  if(seg==='START'){board200sStart();return}
  if(seg==='CHANGE'){board200sChange();return}
  const segment=seg.startsWith('S')?seg.slice(0,-1):seg;
- if(roundBreakUntil>Date.now())finishRoundBreak();
- if(achievementDelayTimer!==null)cancelAchievementDelay();
+ if(roundBreakUntil>Date.now()||achievementDelayTimer!==null){noteIgnoredHit();board200sStatus('PHONE：休憩中のため無視 '+label(segment));return false}
  if(store.active.darts.length>=24)confirmResult();
  if(store.active.darts.length>=24)return;
  if(!$('play').classList.contains('active'))changeTab('play');
  add(segment,'phone',seg);
- board200sStatus('PHONE：'+label(segment)+' / '+points(segment)+'点')}
+ board200sStatus('PHONE：'+label(segment)+' / '+points(segment)+'点');return true}
 function phoneReceive(list,live){
  const fresh=list.filter(d=>d&&typeof d.id==='string'&&!phoneRt.seen.has(d.id)&&PHONE_SEGS.has(d.seg)&&Number.isFinite(d.t)).sort((a,b)=>a.t-b.t||(a.n||0)-(b.n||0));
  for(const d of fresh){
   phoneRt.seen.add(d.id);
   const e={id:d.id,seg:d.seg,t:d.t,at:Date.now(),play:false};
-  if(live&&phone.toPlay){try{phoneApply(d.seg);e.play=true}catch(err){recordError('phone',err)}}
+  if(live&&phone.toPlay){try{e.play=phoneApply(d.seg)!==false;if(!e.play)e.skip='break'}catch(err){recordError('phone',err)}}
   phone.log.push(e);phone.lastT=Math.max(phone.lastT,d.t)}
  if(phone.log.length>PHONE_LOG_MAX)phone.log=phone.log.slice(-PHONE_LOG_MAX);
  if(fresh.length){phoneSave();if(!live)toast('PHONE：未受信の '+fresh.length+'件を記録（PLAYには反映しません）')}
