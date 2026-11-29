@@ -9,7 +9,7 @@ for (const file of ['app.js', 'preview.html']) {
   const src = script.slice(script.indexOf('const PHONE_REHIT_MS='), script.indexOf('function phoneStopListen'));
   const dart = (segment, phoneAt) => ({segment, score: segment==='IB'?50:1, inputSource:'phone', phoneAt});
   const state = {active:{id:'game', darts:[]}};
-  let breakCount = 0, ignoredHits = 0, starts = 0;
+  let breakCount = 0, ignoredHits = 0, starts = 0, resultScrolls = 0;
   const c = vm.createContext({
     store:state, phone:{lastT:0,log:[],toPlay:true}, phoneRt:{seen:new Set()}, PHONE_SEGS:new Set(['IB','S1O','START','CHANGE']),
     PHONE_LOG_MAX:40, Date:{now:()=>10000}, achievementDelayTimer:null, roundBreakUntil:0, showResult:false,
@@ -19,6 +19,7 @@ for (const file of ['app.js', 'preview.html']) {
     noteIgnoredHit:()=>{ignoredHits++}, sum:ds=>ds.reduce((n,d)=>n+d.score,0),
     board200sStart:()=>{starts++}, confirmResult:()=>{state.active={id:'next',darts:[]}},
     beginRoundBreak:()=>{breakCount++; c.roundBreakUntil=15000},
+    closeSheets:()=>{}, scrollToResult:()=>{resultScrolls++},
     board200sStatus:()=>{}, label:x=>x, points:()=>1, phoneSave:()=>{}, phoneUi:()=>{}, toast:()=>{},
     recordError:(_,e)=>{throw e},
   });
@@ -50,5 +51,6 @@ for (const file of ['app.js', 'preview.html']) {
   assert.equal(breakCount,1);
   assert.equal(starts,1);
   assert.equal(c.showResult,true);
+  assert.equal(resultScrolls,1);
   console.log('PASS '+file+': PHONE boundaries, batch, rest, SKIP, final round and START');
 }
