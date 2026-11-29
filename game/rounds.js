@@ -2,8 +2,14 @@
 // Register functions first; app.js runs initializers in the original order.
 (()=>{'use strict';
 function connectRounds(runtime){
-let roundBreakTicker;
-function finishRoundBreak(){if(runtime.roundBreakTimer!==null){clearTimeout(runtime.roundBreakTimer);runtime.roundBreakTimer=null}if(roundBreakTicker!==null){clearInterval(roundBreakTicker);roundBreakTicker=null}runtime.roundBreakUntil=0;runtime.$('roundBreak').classList.add('hidden')}
+let roundBreakTicker,breakFrom,breakTo,ignoredHits;
+function finishRoundBreak(){if(runtime.roundBreakTimer!==null){clearTimeout(runtime.roundBreakTimer);runtime.roundBreakTimer=null}if(roundBreakTicker!==null){clearInterval(roundBreakTicker);roundBreakTicker=null}if(runtime.roundBreakUntil>0)breakTo=Math.min(Date.now(),runtime.roundBreakUntil);runtime.roundBreakUntil=0;runtime.$('roundBreak').classList.add('hidden')}
+// When the event happened, in epoch ms. iPhone + Bluetooth 200S can deliver a
+// hit late, after the break has ended; e.timeStamp still records when it occurred.
+function eventTime(e){const now=Date.now();const t=e&&typeof e.timeStamp==='number'&&typeof performance!=='undefined'&&performance.timeOrigin?performance.timeOrigin+e.timeStamp:NaN;return Number.isFinite(t)&&t<=now+50&&t>=now-30000?t:now}
+// True while a break is showing, or when a late event occurred inside the last break.
+function hitInRoundBreak(e){if(runtime.roundBreakUntil>Date.now())return true;const t=eventTime(e);return breakTo>breakFrom&&t>=breakFrom&&t<breakTo}
+function noteIgnoredHit(){ignoredHits++;const el=runtime.$('roundBreakIgnored');if(el){el.textContent='IGNORED '+ignoredHits;el.classList.remove('hidden')}}
 function shotPraise(d){
  if(!d||d.segment==='MISS')return null;
  if(runtime.isBull(d))return {title:d.segment==='IB'?'INNER BULL!':'BULL!',kind:d.segment==='IB'?'inner':'bull'};
@@ -52,13 +58,15 @@ function beginRoundBreak(round,score,darts=[]){
  const isSpecial=darts.length===3&&(darts.every(runtime.isBull)||score>=100);
  const box=runtime.$('roundBreak'),progress=box.querySelector('.cool-progress'),count=runtime.$('roundBreakCountdown');
  box.classList.toggle('cool-special',isSpecial);box.classList.remove('hidden');
+ ignoredHits=0;const ig=runtime.$('roundBreakIgnored');if(ig){ig.textContent='';ig.classList.add('hidden')}
+ breakFrom=Date.now();breakTo=breakFrom+ms;
  runtime.roundBreakUntil=Date.now()+ms;
  const tick=()=>{const remaining=Math.max(0,runtime.roundBreakUntil-Date.now());count.textContent=String(Math.ceil(remaining/1000));if(progress)progress.style.strokeDashoffset=String(320.44*(1-remaining/ms));if(remaining<=0)finishRoundBreak()};
  tick();roundBreakTicker=setInterval(tick,50);runtime.roundBreakTimer=setTimeout(finishRoundBreak,ms);
 }
-Object.assign(runtime,{finishRoundBreak,shotPraise,roundPraise,beginRoundBreak});
+Object.assign(runtime,{finishRoundBreak,shotPraise,roundPraise,beginRoundBreak,hitInRoundBreak,noteIgnoredHit});
 function initialize(){
-roundBreakTicker=null;
+roundBreakTicker=null;breakFrom=0;breakTo=0;ignoredHits=0;
 }
 return {initialize};
 }

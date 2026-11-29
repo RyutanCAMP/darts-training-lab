@@ -4,6 +4,12 @@
 
 Read `docs/ai-handoff-2026-10-23.md` first (updated through the cricket work) for the current branch, landscape layout, verification, and remaining work. This checkpoint includes the 01 solo/local-match implementation and the landscape-first arena on top of the unmerged module refactor. `docs/zero-one-preparation.md` is historical design material, not the current implementation status.
 
+## Cooldown late-hit guard (2026-11-29, branch fix/cooldown-late-hits-20261129)
+
+- Reported: with the 200S paired to an iPhone, hits during the round break were scored. Not reproducible in Chromium; suspected late delivery of Bluetooth key events on iOS.
+- `game/rounds.js` keeps the last break window and exposes `hitInRoundBreak(e)` (uses `e.timeStamp` -> epoch, falls back to now) and `noteIgnoredHit()`. Both 200S paths in `board/input.js` drop hits that occurred inside the window even if delivered after it ended.
+- The break card shows `IGNORED n` (`#roundBreakIgnored`) for real-device diagnosis. Test: `tools/tests/test_cooldown_late_hits.py`. Not yet verified on an iPhone.
+
 ## Latest: v0.9.0-beta.1 (2026-10-23)
 
 - CRICKET (standard, 15 rounds, solo and local 2-player). Rules and data shape: `docs/release-0.9.0-beta.1.md`. Sessions use `gameType:'cricket'`, `rules:{mode:'standard',bullMode:'split',maxRounds:15}`; each dart's `score` is the cricket points it earned (not `runtime.points`), verified by replay in `evaluateCricket`.

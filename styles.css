@@ -620,3 +620,6 @@ body .page .my-slot button.my-slot-main:not(.primary):not(.warn){border:0!import
 @media(max-width:1050px){#play.arena-page.is-cricket .arena-layout{grid-template-columns:210px minmax(0,1fr) 165px}}
 @media(max-width:600px) and (orientation:portrait){#play.arena-page.is-cricket .arena-rounds{grid-column:1/-1;grid-row:3}#play.arena-page.is-cricket .arena-score-dock{grid-row:4}#play.arena-page.is-cricket .arena-turn{grid-column:1/-1;grid-row:5}}
 @media(orientation:landscape) and (max-height:560px){#play.arena-page.is-cricket .arena-layout{grid-template-columns:190px minmax(0,1fr) 146px}.cricket-board{gap:2px;margin-bottom:4px}.ck-head b{font-size:15px}.ck-head em{font-size:8px}.ck-head>span{padding:1px}.ck-row{min-height:22px}.ck-row>b{font-size:12px}.ck-mark svg{width:17px;height:17px}.ck-mark i{font-size:8px;top:0}#play.arena-page.is-cricket #rounds,#play.arena-page.is-cricket #toggleRounds,#play.arena-page.is-cricket #roundsTitle{display:none}}
+
+/* Cooldown: count of 200S hits ignored during the break (incl. late iPhone deliveries). */
+#play .cool-ignored{font-size:10px;font-weight:850;letter-spacing:.14em;color:#ff9c62;opacity:.85}

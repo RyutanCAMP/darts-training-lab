@@ -623,6 +623,9 @@ body .page .my-slot button.my-slot-main:not(.primary):not(.warn){border:0!import
 @media(max-width:1050px){#play.arena-page.is-cricket .arena-layout{grid-template-columns:210px minmax(0,1fr) 165px}}
 @media(max-width:600px) and (orientation:portrait){#play.arena-page.is-cricket .arena-rounds{grid-column:1/-1;grid-row:3}#play.arena-page.is-cricket .arena-score-dock{grid-row:4}#play.arena-page.is-cricket .arena-turn{grid-column:1/-1;grid-row:5}}
 @media(orientation:landscape) and (max-height:560px){#play.arena-page.is-cricket .arena-layout{grid-template-columns:190px minmax(0,1fr) 146px}.cricket-board{gap:2px;margin-bottom:4px}.ck-head b{font-size:15px}.ck-head em{font-size:8px}.ck-head>span{padding:1px}.ck-row{min-height:22px}.ck-row>b{font-size:12px}.ck-mark svg{width:17px;height:17px}.ck-mark i{font-size:8px;top:0}#play.arena-page.is-cricket #rounds,#play.arena-page.is-cricket #toggleRounds,#play.arena-page.is-cricket #roundsTitle{display:none}}
+
+/* Cooldown: count of 200S hits ignored during the break (incl. late iPhone deliveries). */
+#play .cool-ignored{font-size:10px;font-weight:850;letter-spacing:.14em;color:#ff9c62;opacity:.85}
 </style></head><body><div id="gameFx" class="game-fx" aria-hidden="true"><canvas id="pixelFx" width="160" height="90" aria-hidden="true"></canvas><div class="game-fx-title" id="gameFxTitle"></div><div class="game-fx-sub" id="gameFxSub"></div></div><div id="startupFx" class="startup-fx" aria-hidden="true"><div class="startup-fx-content"><div class="startup-fx-kicker">PRACTICE INTELLIGENCE SYSTEM</div><div class="startup-fx-logo">DARTS <span>TRAINING LAB</span></div><div class="startup-fx-bar"></div><div class="startup-fx-caption">READY TO THROW</div></div></div><div class="shell">
 <header class="top"><div><div class="eyebrow">PRACTICE INTELLIGENCE SYSTEM</div><div class="brand">DARTS <span>TRAINING LAB</span> <small id="appVersion" style="display:inline-block;vertical-align:middle;font:700 11px/1.4 monospace;letter-spacing:.03em;color:#9fe6cf;border:1px solid #528f7e;border-radius:5px;padding:2px 6px;white-space:nowrap">v0.9.0-beta.1</small></div><div class="tiny muted">投げるほど、自分の強みと弱点が見えてくる。</div></div><div class="header-tools"><button class="settings-icon" data-tab="settings" aria-label="設定を開く" title="設定">⚙</button></div></header>
 
@@ -633,7 +636,7 @@ body .page .my-slot button.my-slot-main:not(.primary):not(.warn){border:0!import
  <div class="arena-topline"><strong id="arenaGameTitle">COUNT-UP</strong><strong id="roundlabel">ROUND 1 / 8</strong><span id="arenaTurnName">SOLO PRACTICE</span></div>
  <div class="arena-layout">
   <aside class="arena-rounds"><div class="cricket-board hidden" id="cricketBoard" aria-label="クリケットのマーク"></div><h3 id="roundsTitle">ROUND SCORE</h3><div class="rounds" id="rounds"></div><button type="button" id="toggleRounds" aria-expanded="false">全ラウンド</button><div class="save-indicator" id="saveIndicator" role="status" aria-live="polite"><span class="save-dot"></span><span id="saveText">保存状態を確認中</span></div></aside>
-  <div class="arena-board"><div class="board" id="board"></div><div class="toast" id="toast" role="status">READY TO THROW</div><div class="turn-change hidden" id="turnChange" role="status"><strong id="nextPlayerName"></strong><button type="button" class="primary" id="confirmTurn">交代して投げる</button><span class="tiny muted">200SのCHANGEでも交代できます</span></div><div class="round-break hidden" id="roundBreak" role="dialog" aria-label="次のラウンドへ"><div class="cool-card"><div class="cool-kicker">NEXT ROUND</div><div class="cool-praise" id="roundBreakPraise">NICE ONE!</div><canvas id="coolPixel" class="cool-pixel" width="128" height="60" aria-hidden="true"></canvas><div class="cool-ring"><span id="roundBreakCountdown">8</span><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cool-track" cx="60" cy="60" r="51"/><circle class="cool-progress" cx="60" cy="60" r="51"/></svg></div><div class="cool-round" id="roundBreakLabel">ROUND CLEAR</div><strong class="cool-score" id="roundBreakScore">+0</strong><button id="skipRoundBreak" type="button">SKIP <span aria-hidden="true">›</span></button></div></div></div>
+  <div class="arena-board"><div class="board" id="board"></div><div class="toast" id="toast" role="status">READY TO THROW</div><div class="turn-change hidden" id="turnChange" role="status"><strong id="nextPlayerName"></strong><button type="button" class="primary" id="confirmTurn">交代して投げる</button><span class="tiny muted">200SのCHANGEでも交代できます</span></div><div class="round-break hidden" id="roundBreak" role="dialog" aria-label="次のラウンドへ"><div class="cool-card"><div class="cool-kicker">NEXT ROUND</div><div class="cool-praise" id="roundBreakPraise">NICE ONE!</div><canvas id="coolPixel" class="cool-pixel" width="128" height="60" aria-hidden="true"></canvas><div class="cool-ring"><span id="roundBreakCountdown">8</span><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cool-track" cx="60" cy="60" r="51"/><circle class="cool-progress" cx="60" cy="60" r="51"/></svg></div><div class="cool-round" id="roundBreakLabel">ROUND CLEAR</div><strong class="cool-score" id="roundBreakScore">+0</strong><small class="cool-ignored hidden" id="roundBreakIgnored" aria-live="polite"></small><button id="skipRoundBreak" type="button">SKIP <span aria-hidden="true">›</span></button></div></div></div>
   <aside class="arena-turn"><h3>THIS ROUND <span class="muted" id="progress">0 / 24</span></h3><div class="throws" id="throws"></div><div class="arena-main-actions"><button id="miss">MISS +0</button><button id="undo">↶ 1投戻す</button></div><div class="arena-game-actions"><button id="newgame">新しいゲーム</button><button id="endgame" class="warn">途中終了して保存</button></div></aside>
  </div>
  <div class="arena-score-dock"><div class="score-stage"><div class="solo-player"><span id="soloPlayerName">PLAYER 1</span><span class="muted" id="scoreCaption">TOTAL SCORE</span></div><div id="checkoutHome"><aside class="checkout-guide hidden" id="checkoutGuide" aria-live="polite" aria-label="上がり方の候補（順不同）" title="順不同 · S:シングル / D:ダブル / T:トリプル / BULL:50点"><h3 id="checkoutTitle">CHECKOUT</h3><div class="checkout-routes" id="checkoutRoutes"></div></aside></div><div class="bigscore" id="score" aria-live="polite">0</div></div><div class="match-players hidden" id="matchPlayers" aria-label="2人の残点"></div></div>
@@ -1526,8 +1529,14 @@ modules.connectEffects=connectEffects;
 // Register functions first; app.js runs initializers in the original order.
 (()=>{'use strict';
 function connectRounds(runtime){
-let roundBreakTicker;
-function finishRoundBreak(){if(runtime.roundBreakTimer!==null){clearTimeout(runtime.roundBreakTimer);runtime.roundBreakTimer=null}if(roundBreakTicker!==null){clearInterval(roundBreakTicker);roundBreakTicker=null}runtime.roundBreakUntil=0;runtime.$('roundBreak').classList.add('hidden')}
+let roundBreakTicker,breakFrom,breakTo,ignoredHits;
+function finishRoundBreak(){if(runtime.roundBreakTimer!==null){clearTimeout(runtime.roundBreakTimer);runtime.roundBreakTimer=null}if(roundBreakTicker!==null){clearInterval(roundBreakTicker);roundBreakTicker=null}if(runtime.roundBreakUntil>0)breakTo=Math.min(Date.now(),runtime.roundBreakUntil);runtime.roundBreakUntil=0;runtime.$('roundBreak').classList.add('hidden')}
+// When the event happened, in epoch ms. iPhone + Bluetooth 200S can deliver a
+// hit late, after the break has ended; e.timeStamp still records when it occurred.
+function eventTime(e){const now=Date.now();const t=e&&typeof e.timeStamp==='number'&&typeof performance!=='undefined'&&performance.timeOrigin?performance.timeOrigin+e.timeStamp:NaN;return Number.isFinite(t)&&t<=now+50&&t>=now-30000?t:now}
+// True while a break is showing, or when a late event occurred inside the last break.
+function hitInRoundBreak(e){if(runtime.roundBreakUntil>Date.now())return true;const t=eventTime(e);return breakTo>breakFrom&&t>=breakFrom&&t<breakTo}
+function noteIgnoredHit(){ignoredHits++;const el=runtime.$('roundBreakIgnored');if(el){el.textContent='IGNORED '+ignoredHits;el.classList.remove('hidden')}}
 function shotPraise(d){
  if(!d||d.segment==='MISS')return null;
  if(runtime.isBull(d))return {title:d.segment==='IB'?'INNER BULL!':'BULL!',kind:d.segment==='IB'?'inner':'bull'};
@@ -1576,13 +1585,15 @@ function beginRoundBreak(round,score,darts=[]){
  const isSpecial=darts.length===3&&(darts.every(runtime.isBull)||score>=100);
  const box=runtime.$('roundBreak'),progress=box.querySelector('.cool-progress'),count=runtime.$('roundBreakCountdown');
  box.classList.toggle('cool-special',isSpecial);box.classList.remove('hidden');
+ ignoredHits=0;const ig=runtime.$('roundBreakIgnored');if(ig){ig.textContent='';ig.classList.add('hidden')}
+ breakFrom=Date.now();breakTo=breakFrom+ms;
  runtime.roundBreakUntil=Date.now()+ms;
  const tick=()=>{const remaining=Math.max(0,runtime.roundBreakUntil-Date.now());count.textContent=String(Math.ceil(remaining/1000));if(progress)progress.style.strokeDashoffset=String(320.44*(1-remaining/ms));if(remaining<=0)finishRoundBreak()};
  tick();roundBreakTicker=setInterval(tick,50);runtime.roundBreakTimer=setTimeout(finishRoundBreak,ms);
 }
-Object.assign(runtime,{finishRoundBreak,shotPraise,roundPraise,beginRoundBreak});
+Object.assign(runtime,{finishRoundBreak,shotPraise,roundPraise,beginRoundBreak,hitInRoundBreak,noteIgnoredHit});
 function initialize(){
-roundBreakTicker=null;
+roundBreakTicker=null;breakFrom=0;breakTo=0;ignoredHits=0;
 }
 return {initialize};
 }
@@ -2527,7 +2538,7 @@ function board200sInput(e){
  if(now-board200sLastAt<90)return true;
  board200sLastKey=k;board200sLastAt=now;
  if(runtime.awaitingPlayer(runtime.store.active)){board200sStatus('交代待ち：CHANGEで次のプレイヤーへ');return true}
- if(runtime.roundBreakUntil>Date.now()){board200sStatus('ラウンド切替待ち：CHANGEで進めます');return true}
+ if(runtime.hitInRoundBreak(e)){runtime.noteIgnoredHit();board200sStatus(runtime.roundBreakUntil>Date.now()?'ラウンド切替待ち：CHANGEで進めます':'休憩中のヒットを無視しました');return true}
  if(runtime.sessionDone(runtime.store.active)){board200sStatus('ゲーム終了：STARTで結果確定');return true}
  runtime.add(segment,'board',zone);
  board200sStatus('受信：'+runtime.label(segment)+' / '+runtime.points(segment)+'点');
@@ -2561,7 +2572,7 @@ board200sMap={"KeyA | A":"S20O","KeyW | W":"S20I","Digit7 | &":"T20","KeyY | Y":
 board200sEnabled=true;
 board200sLastKey='';
 board200sLastAt=0;
-document.addEventListener('keydown',e=>{if(specialMode){e.preventDefault();specialReceive(e);return}if(rawRunning){e.preventDefault();rawReceive(e);return}if(!runtime.calibrationActive&&board200sInput(e))return;if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(e.target?.closest?.('button')&&(e.key==='Enter'||e.key===' '))return;if(['Shift','Control','Alt','Meta','CapsLock'].includes(e.key)||['ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','AltRight','MetaLeft','MetaRight'].includes(e.code))return;let k=keyName(e);if(runtime.calibrationActive){e.preventDefault();receiveCalibration(k);return}runtime.lastKey=k;runtime.$('lastkey').textContent=k;runtime.keyLog.unshift(new Date().toLocaleTimeString('ja-JP')+'  '+k);runtime.keyLog=runtime.keyLog.slice(0,30);runtime.$('keylog').textContent=runtime.keyLog.join('\n');if(runtime.store.bindings[k]&&document.getElementById('play').classList.contains('active')){e.preventDefault();let now=Date.now();if(now-runtime.lastBoardEvent<250){runtime.toast('重複入力を防止しました');return}runtime.lastBoardEvent=now;runtime.add(runtime.store.bindings[k],'board')}});
+document.addEventListener('keydown',e=>{if(specialMode){e.preventDefault();specialReceive(e);return}if(rawRunning){e.preventDefault();rawReceive(e);return}if(!runtime.calibrationActive&&board200sInput(e))return;if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(e.target?.closest?.('button')&&(e.key==='Enter'||e.key===' '))return;if(['Shift','Control','Alt','Meta','CapsLock'].includes(e.key)||['ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','AltRight','MetaLeft','MetaRight'].includes(e.code))return;let k=keyName(e);if(runtime.calibrationActive){e.preventDefault();receiveCalibration(k);return}runtime.lastKey=k;runtime.$('lastkey').textContent=k;runtime.keyLog.unshift(new Date().toLocaleTimeString('ja-JP')+'  '+k);runtime.keyLog=runtime.keyLog.slice(0,30);runtime.$('keylog').textContent=runtime.keyLog.join('\n');if(runtime.store.bindings[k]&&document.getElementById('play').classList.contains('active')){e.preventDefault();let now=Date.now();if(now-runtime.lastBoardEvent<250){runtime.toast('重複入力を防止しました');return}runtime.lastBoardEvent=now;if(runtime.hitInRoundBreak(e)){runtime.noteIgnoredHit();return}runtime.add(runtime.store.bindings[k],'board')}});
 }
 function initializeControls(){
 select=runtime.$('targetselect');
