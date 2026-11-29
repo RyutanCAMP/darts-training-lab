@@ -10,7 +10,7 @@ def chk(c,m):
 FAKE="""(()=>{window.__links=[];window.__cb=null;window.__since=null;
 window.__DTL_PHONE_FAKE={async createLink(code){window.__links.push(code)},
 listen(code,since,onBatch,onErr){window.__since=since;window.__cb=onBatch;return()=>{window.__cb=null}}};
-let n=0;window.__push=(segs,fromServer=true)=>window.__cb(segs.map(s=>typeof s==='string'?{id:'d'+(++n),seg:s,t:1700000000000+n,n}:s),fromServer);})()"""
+let n=0;window.__push=(segs,fromServer=true)=>window.__cb(segs.map(s=>typeof s==='string'?{id:'d'+(++n),seg:s,t:1700000000000+n*250,n}:s),fromServer);})()"""
 ST="(JSON.parse(localStorage.getItem('dtl-data-v1'))||{active:{darts:[]},sessions:[]})"
 darts=lambda pg:pg.evaluate(ST+".active.darts.map(d=>d.zone||d.segment)")
 done=lambda pg:pg.evaluate(ST+".sessions.filter(s=>s.status==='completed').length")
@@ -39,10 +39,11 @@ with sync_playwright() as p:
         pg.evaluate("window.__push(['T20','T20'])")
         chk(darts(pg)==[],f+' backlog not applied')
         chk(pg.inner_text('#phoneChip')=='PHONE ●' and pg.inner_text('#phoneStatus').startswith('LIVE'),f+' LIVE after server snapshot')
-        # live: full game, CHANGE after each round
-        segs=[]
-        for r in range(8): segs+=['IB','S20I','T20','CHANGE']
-        pg.evaluate("s=>window.__push(s)",['START']+segs)
+        pg.clock.install()
+        # Same Firestore batch, independent device timestamps.
+        for r in range(8):
+            pg.evaluate("window.__push(['IB','S20I','T20'])")
+            if r<7: pg.clock.fast_forward(8200)
         d=darts(pg)
         chk(len(d)==24 and d[:3]==['IB','S20I','T20'],f+' 24 darts applied (%d)'%len(d))
         chk(pg.inner_text('#score').strip()=='1040',f+' score 1040 ('+pg.inner_text('#score').strip()+')')
@@ -53,28 +54,37 @@ with sync_playwright() as p:
         # START at 24 confirms the game
         pg.evaluate("window.__push(['START'])")
         chk(done(pg)==1 and darts(pg)==[],f+' START confirms game')
-        # next game: a dart arriving during the round break is NOT scored (v0.5.44); CHANGE ends the break
-        pg.evaluate("window.__push(['S1O','S1O','S1O'])")
-        chk(len(darts(pg))==3 and pg.is_visible('#roundBreak'),f+' round 1 done, break showing')
-        pg.evaluate("window.__push(['T20','IB'])")
-        chk(len(darts(pg))==3,f+' darts during break ignored (%d)'%len(darts(pg)))
-        chk(pg.inner_text('#roundBreakIgnored')=='IGNORED 2' and pg.is_visible('#roundBreak'),f+' break stays, IGNORED 2 shown')
-        pg.wait_for_timeout(450);st=pg.evaluate("JSON.parse(localStorage.getItem('dtl-phone-v1'))")
-        chk(st['log'][-1]['play'] is False and st['log'][-1]['skip']=='break',f+' ignored dart logged as break')
+        pg.evaluate("""window.__push([
+          {id:'boundary1',seg:'IB',t:1700000009000},
+          {id:'boundary2',seg:'T20',t:1700000009199},
+          {id:'boundary3',seg:'S1O',t:1700000009200}
+        ])""")
+        chk(darts(pg)==['IB','S1O'], f+' 199ms suppressed, 200ms accepted')
         pg.evaluate("window.__push(['CHANGE'])")
-        chk(pg.is_hidden('#roundBreak'),f+' CHANGE ends the break')
-        segs=[]
-        for r in range(7): segs+=['S1O','S1O','S1O','CHANGE']
-        pg.evaluate("s=>window.__push(s)",segs[:-1])
-        chk(len(darts(pg))==24,f+' 24 darts with CHANGE between rounds')
-        chk(pg.inner_text('#roundBreakIgnored')=='' ,f+' IGNORED resets on the next break')
-        pg.evaluate("window.__push(['D20'])")
-        chk(done(pg)==2 and darts(pg)==['D20'],f+' new dart after 24 auto-confirms and starts next game')
+        chk(darts(pg)==['IB','S1O','SKIP'] and pg.is_visible('#roundBreak'),f+' red button skips without MISS')
+        pg.evaluate("window.__push(['T20','IB','CHANGE'])")
+        chk(len(darts(pg))==3 and pg.is_visible('#roundBreak'),f+' darts and red during break ignored')
+        chk(pg.inner_text('#roundBreakIgnored')=='IGNORED 2',f+' only darts count as ignored')
+        pg.clock.run_for(400);st=pg.evaluate("JSON.parse(localStorage.getItem('dtl-phone-v1'))")
+        chk(st['log'][-1]['play'] is False and st['log'][-1]['skip']=='break',f+' ignored red logged as break')
+        pg.clock.fast_forward(8000)
+        chk(pg.is_hidden('#roundBreak'),f+' timer ends the break')
+        pg.click('#undo')
+        chk(darts(pg)==['IB','S1O'],f+' undo restores round')
+        pg.evaluate("window.__push(['CHANGE'])");pg.clock.fast_forward(8200)
+        for r in range(6):
+            pg.evaluate("window.__push([{id:'r'+%d,seg:'S1O',t:1700000010000+%d*500}, {id:'red'+%d,seg:'CHANGE',t:1700000010100+%d*500}])"%(r,r,r,r))
+            pg.clock.fast_forward(8200)
+        pg.evaluate("window.__push([{id:'last',seg:'D20',t:1700000014000},{id:'lastRed',seg:'CHANGE',t:1700000014100}])")
+        chk(len(darts(pg))==24 and not pg.is_hidden('#resultpanel'),f+' final red shows results')
+        chk(pg.inner_text('#resultbull')=='1 / 9',f+' SKIP excluded from results')
+        pg.evaluate("window.__push(['START']);window.__push([{id:'next',seg:'D20',t:1700000015000}])")
+        chk(done(pg)==2 and darts(pg)==['D20'],f+' START saves and next dart starts next game')
         # toggle off -> logged only
         pg.click('#phoneChip');pg.click('#phoneToPlay')
-        pg.evaluate("window.__push(['T19'])")
+        pg.evaluate("window.__push([{id:'toggleOff',seg:'T19',t:1700000015250}])")
         chk(darts(pg)==['D20'],f+' toggle OFF not applied')
-        pg.wait_for_timeout(450)
+        pg.clock.run_for(450)
         st=pg.evaluate("JSON.parse(localStorage.getItem('dtl-phone-v1'))")
         chk(st['toPlay'] is False and st['log'][-1]['seg']=='T19' and st['log'][-1]['play'] is False,f+' toggle saved, throw logged')
         chk('T19' not in pg.inner_text('#phoneLog') and 'TRIPLE 19' in pg.inner_text('#phoneLog'),f+' log readable')

@@ -484,7 +484,7 @@ body .page .my-slot button.my-slot-main:not(.primary):not(.warn){border:0!import
 /* v0.5.44: count of PHONE LINK darts ignored during the round break */
 #play .cool-ignored{font-size:10px;font-weight:850;letter-spacing:.14em;color:#ff9c62;opacity:.85}
 </style></head><body><div id="gameFx" class="game-fx" aria-hidden="true"><canvas id="pixelFx" width="160" height="90" aria-hidden="true"></canvas><div class="game-fx-title" id="gameFxTitle"></div><div class="game-fx-sub" id="gameFxSub"></div></div><div id="startupFx" class="startup-fx" aria-hidden="true"><div class="startup-fx-content"><div class="startup-fx-kicker">PRACTICE INTELLIGENCE SYSTEM</div><div class="startup-fx-logo">DARTS <span>TRAINING LAB</span></div><div class="startup-fx-bar"></div><div class="startup-fx-caption">READY TO THROW</div></div></div><div class="shell">
-<header class="top"><div><div class="eyebrow">PRACTICE INTELLIGENCE SYSTEM</div><div class="brand">DARTS <span>TRAINING LAB</span> <small id="appVersion" style="display:inline-block;vertical-align:middle;font:700 11px/1.4 monospace;letter-spacing:.03em;color:#9fe6cf;border:1px solid #528f7e;border-radius:5px;padding:2px 6px;white-space:nowrap">v0.5.44-beta.1</small></div><div class="tiny muted">投げるほど、自分の強みと弱点が見えてくる。</div></div><div class="header-tools"><button class="settings-icon" data-tab="settings" aria-label="設定を開く" title="設定">⚙</button></div></header>
+<header class="top"><div><div class="eyebrow">PRACTICE INTELLIGENCE SYSTEM</div><div class="brand">DARTS <span>TRAINING LAB</span> <small id="appVersion" style="display:inline-block;vertical-align:middle;font:700 11px/1.4 monospace;letter-spacing:.03em;color:#9fe6cf;border:1px solid #528f7e;border-radius:5px;padding:2px 6px;white-space:nowrap">v0.5.45-beta.1</small></div><div class="tiny muted">投げるほど、自分の強みと弱点が見えてくる。</div></div><div class="header-tools"><button class="settings-icon" data-tab="settings" aria-label="設定を開く" title="設定">⚙</button></div></header>
 
 
 <section class="page active" id="play"><div class="play-heading"><strong>COUNT-UP</strong><span>8 ROUND / 24 DARTS</span></div><div class="play-chips"><button type="button" class="aim-chip" id="aimChip" aria-label="狙いを設定で変更">AIM BULL</button><button type="button" class="aim-chip chip-set" id="setChip" aria-label="使うセットを切り替え">SET —</button><button type="button" class="aim-chip chip-auth" id="authChip" aria-label="ログイン状態">GUEST</button><button type="button" class="aim-chip chip-phone" id="phoneChip" aria-label="入力方法">INPUT BT</button></div><div class="grid playgrid"><article class="panel"><div class="playmeta"><span class="muted">TOTAL SCORE</span><strong id="roundlabel">ROUND 1 / 8</strong></div><div class="bigscore" id="score" aria-live="polite">0</div><div class="rounds" id="rounds"></div><div class="round-break hidden" id="roundBreak" role="dialog" aria-label="次のラウンドへ"><div class="cool-card"><div class="cool-kicker">NEXT ROUND</div><div class="cool-praise" id="roundBreakPraise">NICE ONE!</div><canvas id="coolPixel" class="cool-pixel" width="128" height="60" aria-hidden="true"></canvas><div class="cool-ring"><span id="roundBreakCountdown">8</span><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cool-track" cx="60" cy="60" r="51"/><circle class="cool-progress" cx="60" cy="60" r="51"/></svg></div><div class="cool-round" id="roundBreakLabel">ROUND CLEAR</div><strong class="cool-score" id="roundBreakScore">+0</strong><small class="cool-ignored hidden" id="roundBreakIgnored" aria-live="polite"></small><button id="skipRoundBreak" type="button">SKIP <span aria-hidden="true">›</span></button></div></div><div class="board" id="board"></div><div class="toast" id="toast" role="status">READY TO THROW</div><p class="tiny muted" style="text-align:center">リングをクリック：SINGLE / DOUBLE / TRIPLE / BULL</p></article><div class="grid play-sidebar"><article class="panel"><h3>THIS ROUND <span class="muted" id="progress">0 / 24</span></h3><div class="throws" id="throws"></div><div class="actions"><button id="miss">MISS +0</button><button id="undo">↶ 1投戻す</button></div><div class="actions"><button id="newgame">新しいゲーム</button></div><div class="actions"><button id="endgame" class="warn">途中終了して保存</button></div><p class="tiny muted">3投で自動的に次のラウンドへ。未投球は自動補完しません。</p><div class="save-indicator" id="saveIndicator" role="status" aria-live="polite"><span class="save-dot"></span><span id="saveText">保存状態を確認中</span></div></article><details class="panel play-extra" open><summary>投球ログ</summary><h3>THROW LOG</h3><div class="minirows"><table><thead><tr><th>投球</th><th>着弾</th><th>得点</th></tr></thead><tbody id="throwlog"></tbody></table></div></details><details class="panel play-extra" open><summary>投球中の詳細</summary><h3>LIVE ANALYTICS</h3><div id="livebull"></div></details></div></div><article class="panel hidden resultpanel" id="resultpanel"><div class="eyebrow">GAME COMPLETE / REVIEW</div><h3>ゲーム終了！</h3><p class="tiny muted">24投完了。スコアを確認して記録を確定してください。</p><div class="resultscore" id="resultscore">0</div><div id="resultCompare"></div><div class="flex"><span class="pill">BULL <strong id="resultbull">0 / 24</strong></span><span class="tiny muted">修正する場合は「1投戻す」</span></div><div class="actions"><button class="primary" id="saveResult">このスコアを保存して結果を見る →</button></div></article><div class="sheet hidden" id="accountSheet" role="dialog" aria-label="プレイヤー"><div class="sheet-box"><h3>PLAYER</h3><article class="panel" id="profilePanel" style="margin-top:16px"><h3>ユーザー名</h3><div class="grid cols2" style="margin-top:10px"><label>ニックネーム<input id="myNick" maxlength="32" placeholder="ゲストでもOK"></label></div><p class="tiny muted">練習記録に表示するニックネームです。</p></article><article class="panel" id="cloudPanel" style="margin-top:16px"><h3>CLOUD SYNC <span class="tiny muted">GOOGLE</span></h3><div class="tiny muted" id="cloudStatus">OFF</div><div class="actions"><button type="button" id="cloudLogin">Googleでログイン</button><button type="button" id="cloudSync" class="hidden">SYNC NOW</button><button type="button" id="cloudLogout" class="hidden">ログアウト</button></div><p class="tiny muted">ログインすると、履歴とMY DARTSがクラウドに保存され、他の端末と同期されます。ログインしなくても使えます。</p></article><button type="button" class="sheet-item sheet-close" data-close-sheet>閉じる</button></div></div><div class="sheet hidden" id="phoneSheet" role="dialog" aria-label="スマホ連携"><div class="sheet-box"><article class="panel" id="phonePanel"><h3>INPUT <span class="tiny muted">入力方法</span></h3><div class="input-mode" role="group" aria-label="入力方法"><button type="button" id="inputBt" aria-pressed="true">BLUETOOTH</button><button type="button" id="inputPhone" aria-pressed="false">PHONE</button></div><a class="guide-link" id="phoneGuide" href="phone-guide.html" target="_blank" rel="noopener">? スマホ連携のつなぎ方（ガイド）</a><p class="tiny muted" id="btBody">200SをこのPCにBluetoothでつないで投げます。</p><div id="phoneBody" class="hidden"><div class="phone-code" id="phoneCode">----</div><div class="tiny muted" id="phoneStatus" role="status" aria-live="polite">OFF</div><div class="actions"><button type="button" class="primary" id="phoneStart">連携コードを発行</button><button type="button" id="phoneStop" class="hidden">連携を止める</button></div><label class="tiny phone-toggle"><input type="checkbox" id="phoneToPlay" checked> 届いた投擲をPLAYに反映（COUNT-UP）</label><div class="phone-last" id="phoneLast" aria-live="polite">—</div><pre class="log" id="phoneLog">まだ届いていません</pre><p class="tiny muted">スマホの「投擲ウォッチャー」にこのコードを入力。公式アプリで投げた場所がここに届きます。COUNT-UP以外を投げるときは反映をOFFに。連携中はこのPCの200S入力をOFFにします。</p></div></article><button type="button" class="sheet-item sheet-close" data-close-sheet>閉じる</button></div></div><div class="sheet hidden" id="aimSheet" role="dialog" aria-label="狙い"><div class="sheet-box"><article class="panel aim-settings"><h3>狙い / AIM TARGET</h3><div class="flex"><select id="aimSelect" aria-label="狙い"></select></div><p class="tiny muted">変更した後の投球から、この狙いで記録されます。それまでの記録はブル狙いとして扱います。分析は、狙いごとに分けて見られます。</p></article><button type="button" class="sheet-item sheet-close" data-close-sheet>閉じる</button></div></div></section>
@@ -619,9 +619,10 @@ if(![5,8,10,15].includes(Number(store.roundDelay)))store.roundDelay=8;
 if(!store.active)store.active=newSession();
 if(localStorage.getItem(KEY)!==null){saveOK=true;savedAt=Date.now()}
 if(store.active.darts.length===24)showResult=true;
-const points=s=>s==='IB'?50:s==='OB'?50:s==='MISS'?0:Number(s.slice(1))*({S:1,D:2,T:3}[s[0]]||0);
-const label=s=>s==='IB'?'INNER BULL':s==='OB'?'OUTER BULL':s==='MISS'?'MISS':({S:'SINGLE',D:'DOUBLE',T:'TRIPLE'}[s[0]]||'')+' '+s.slice(1);
+const points=s=>s==='IB'?50:s==='OB'?50:(s==='MISS'||s==='SKIP')?0:Number(s.slice(1))*({S:1,D:2,T:3}[s[0]]||0);
+const label=s=>s==='IB'?'INNER BULL':s==='OB'?'OUTER BULL':s==='MISS'||s==='SKIP'?s:({S:'SINGLE',D:'DOUBLE',T:'TRIPLE'}[s[0]]||'')+' '+s.slice(1);
 const dartLabel=d=>d.zone&&/^S\d+(I|O)$/.test(d.zone)?'SINGLE '+d.segment.slice(1)+(d.zone.endsWith('I')?'（内側）':'（外側）'):label(d.segment);
+const thrown=ds=>ds.filter(d=>d.segment!=='SKIP');
 const isBull=d=>d.segment==='IB'||d.segment==='OB';
 const AIMS=['BULL'].concat(Array.from({length:20},(_,i)=>'T'+(20-i)),Array.from({length:20},(_,i)=>'D'+(20-i)));
 const validAim=a=>typeof a==='string'&&AIMS.includes(a);
@@ -633,9 +634,9 @@ const isHit=d=>aimHit(d,hitAim);
 const hitRate=ds=>ds.length?Math.round(ds.filter(isHit).length/ds.length*1000)/10:0;
 const AT=t=>hitAim==='BULL'?t:t.replace(/\b(INNER |OUTER |IN |OUT )?BULL(S?)\b/g,(m,p,pl)=>p?m:hitAim+pl).replace(/ブル/g,hitAim).replace('（HAT TRICK）','');
 const sum=ds=>ds.reduce((a,d)=>a+d.score,0);
-const all=()=>store.sessions.flatMap(s=>s.darts);
+const all=()=>store.sessions.flatMap(s=>thrown(s.darts));
 const finished=()=>store.sessions.filter(s=>s.status==='completed');
-const completedDarts=()=>finished().flatMap(s=>s.darts);
+const completedDarts=()=>finished().flatMap(s=>thrown(s.darts));
 const rate=ds=>ds.length?Math.round(ds.filter(isBull).length/ds.length*1000)/10:0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=s=>new Date(s).toLocaleString('ja-JP');
@@ -898,7 +899,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>changeTab(b.dat
 function flashBoardHit(segment,zone){if(segment==='MISS')return;const matching=[...$('board').querySelectorAll('svg .hit')].filter(el=>el.dataset.segment===(zone||segment));matching.forEach(el=>{el.classList.remove('flash-hit','flash-outer-bull','flash-inner-bull');void el.getBoundingClientRect();const cls=segment==='IB'?'flash-inner-bull':segment==='OB'?'flash-outer-bull':'flash-hit';el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),950)})}
 let achievementDelayTimer=null;
 function cancelAchievementDelay(){if(achievementDelayTimer!==null){clearTimeout(achievementDelayTimer);achievementDelayTimer=null}}
-function add(segment,source='manual',zone=null){if(roundBreakUntil>Date.now()||achievementDelayTimer!==null)return;let s=store.active;if(s.darts.length>=24){toast('結果確認後に保存してください');return}let i=s.darts.length;let hat=false;s.darts.push({id:id(),sessionId:s.id,roundIndex:Math.floor(i/3)+1,dartIndex:i%3+1,timestamp:new Date().toISOString(),segment,zone:zone||null,score:points(segment),inputSource:source,aim:curAim(),corrected:false});if(s.darts.length===24){hat=s.darts.slice(-3).every(isBull);showResult=false;const total=sum(s.darts),past=finished(),best=past.length?Math.max(...past.map(x=>sum(x.darts))):null;const first=best===null,record=best!==null&&total>best;playSound(record||first?'hat':'finish');if(record){if(!hat)gameEffect('NEW RECORD!',''+total+' POINTS  /  +'+(total-best)+' BEST','record',3800);toast('NEW RECORD!  '+total+' POINTS','award')}else if(first){if(!hat)gameEffect('FIRST CLEAR!',''+total+' POINTS','record',3100);toast('FIRST CLEAR!  '+total+' POINTS','award')}else{if(!hat)gameEffect('GAME COMPLETE','TOTAL '+total+' POINTS','finish',2000);toast('GAME COMPLETE!  '+total+' POINTS','award')}}else {
+function add(segment,source='manual',zone=null,phoneAt=null){if(roundBreakUntil>Date.now()||achievementDelayTimer!==null)return;let s=store.active;if(s.darts.length>=24){toast('結果確認後に保存してください');return}let i=s.darts.length;let hat=false;s.darts.push({id:id(),sessionId:s.id,roundIndex:Math.floor(i/3)+1,dartIndex:i%3+1,timestamp:new Date().toISOString(),segment,zone:zone||null,score:points(segment),inputSource:source,...(phoneAt===null?{}:{phoneAt}),aim:curAim(),corrected:false});if(s.darts.length===24){hat=s.darts.slice(-3).every(isBull);showResult=false;const total=sum(s.darts),past=finished(),best=past.length?Math.max(...past.map(x=>sum(x.darts))):null;const first=best===null,record=best!==null&&total>best;playSound(record||first?'hat':'finish');if(record){if(!hat)gameEffect('NEW RECORD!',''+total+' POINTS  /  +'+(total-best)+' BEST','record',3800);toast('NEW RECORD!  '+total+' POINTS','award')}else if(first){if(!hat)gameEffect('FIRST CLEAR!',''+total+' POINTS','record',3100);toast('FIRST CLEAR!  '+total+' POINTS','award')}else{if(!hat)gameEffect('GAME COMPLETE','TOTAL '+total+' POINTS','finish',2000);toast('GAME COMPLETE!  '+total+' POINTS','award')}}else {
  const round=s.darts.slice(Math.floor(i/3)*3),score=sum(round),last=s.darts.at(-1),shot=shotPraise(last);
  
  const completeRound=round.length===3,award=completeRound?roundPraise(round,score):null;
@@ -924,11 +925,13 @@ function add(segment,source='manual',zone=null){if(roundBreakUntil>Date.now()||a
  persist();render();flashBoardHit(segment,zone);if(s.darts.length>0&&s.darts.length<24&&s.darts.length%3===0){const completedRound=s.darts.length/3;const rd=s.darts.slice(-3),rs=sum(rd);if(hat){achievementDelayTimer=setTimeout(()=>{achievementDelayTimer=null;beginRoundBreak(completedRound,rs,rd)},3100)}else beginRoundBreak(completedRound,rs,rd)}if(s.darts.length===24){const showFinal=()=>{showResult=true;render();requestAnimationFrame(()=>{$('resultpanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})})};if(hat){showResult=false;gameEffect('HAT TRICK!','3 BULLS IN A ROW','award',3000);achievementDelayTimer=setTimeout(()=>{achievementDelayTimer=null;showFinal()},3100)}else requestAnimationFrame(showFinal)}}
 function complete(status){let s=store.active;if(!s.darts.length)return false;const next=newSession();s.status=status;s.endedAt=new Date().toISOString();store.sessions.unshift(s);store.active=next;if(!persist()){store.active=s;store.sessions.shift();s.status='active';s.endedAt=null;return false}return true}
 function startNew(){cancelAchievementDelay();finishRoundBreak();if(store.active.darts.length===24){if(!confirm('現在の24投を完走として保存し、新しいゲームを始めますか？'))return;if(!complete('completed'))return}else if(store.active.darts.length){if(!confirm('進行中のゲームを途中終了として保存し、新しいゲームを始めますか？'))return;if(!complete('abandoned'))return}else store.active=newSession();showResult=false;persist();toast('NEW GAME — GOOD LUCK!');changeTab('play')}
-function undo(){cancelAchievementDelay();finishRoundBreak();if(!store.active.darts.length)return;store.active.darts.pop();showResult=false;persist();toast('直前の投球を取り消しました');render()}
+function undo(){cancelAchievementDelay();finishRoundBreak();if(!store.active.darts.length)return;const ds=store.active.darts,skip=ds.at(-1).segment==='SKIP';
+ do{ds.pop()}while(skip&&ds.at(-1)?.segment==='SKIP');
+ showResult=false;persist();toast(skip?'ラウンドのSKIPを取り消しました':'直前の投球を取り消しました');render()}
 function finishEarly(){if(!store.active.darts.length)return;if(store.active.darts.length===24){confirmResult();return}if(confirm('このゲームを途中終了として保存しますか？（完走平均には含みません）')){if(!complete('abandoned'))return;showResult=false;toast('途中終了として保存しました');render()}}
 function confirmResult(){finishRoundBreak();if(store.active.darts.length!==24)return;let score=sum(store.active.darts);if(!complete('completed'))return;showResult=false;viewId=store.sessions[0].id;justSaved=true;toast('完走 '+score+' POINTS を履歴に保存しました');render();changeTab('history')}
 function drawBoard(){const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','-230 -230 460 460');svg.setAttribute('role','img');svg.setAttribute('aria-label','着弾位置を選択するダーツボード');function el(t,a){let n=document.createElementNS(NS,t);Object.entries(a).forEach(([k,v])=>n.setAttribute(k,v));svg.appendChild(n);return n}function xy(r,a){return [r*Math.sin(a),-r*Math.cos(a)]}function wedge(r1,r2,a1,a2){let p=xy(r1,a1),q=xy(r2,a1),r=xy(r2,a2),s=xy(r1,a2);return 'M'+p+' L'+q+' A'+r2+' '+r2+' 0 0 1 '+r+' L'+s+' A'+r1+' '+r1+' 0 0 0 '+p+' Z'}el('circle',{r:225,fill:'#0a121b',stroke:'#4b6879','stroke-width':4});for(let i=0;i<20;i++){let a=i*Math.PI/10,n=nums[i];for(let [r1,r2,ring] of [[17,100,'S'],[100,113,'T'],[113,172,'S'],[172,185,'D']]){let col=ring==='S'?(i%2?'#ddd9c9':'#27323a'):(i%2?'#d64b55':'#2eb28d');let p=el('path',{d:wedge(r1,r2,a-Math.PI/20,a+Math.PI/20),fill:col,stroke:'#72828b','stroke-width':.65,class:'hit',tabindex:'0',role:'button','data-segment':ring+n+(ring==='S'?(r2===100?'I':'O'):''),'aria-label':label(ring+n)});p.addEventListener('click',()=>add(ring+n,'manual',ring+n+(ring==='S'?(r2===100?'I':'O'):'')));p.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add(ring+n,'manual',ring+n+(ring==='S'?(r2===100?'I':'O'):''))}})}let [x,y]=xy(206,a),t=el('text',{x,y,fill:'#edf3fa','font-size':15,'font-weight':700,'text-anchor':'middle','dominant-baseline':'central','pointer-events':'none'});t.textContent=n}let ob=el('circle',{r:17,fill:'#1d9b7b',stroke:'#d9e0d8','stroke-width':1.5,class:'hit',role:'button',tabindex:'0','data-segment':'OB','aria-label':'OUTER BULL 25'});ob.onclick=()=>add('OB');ob.onkeydown=e=>{if(e.key==='Enter')add('OB')};let ib=el('circle',{r:7.7,fill:'#d94e5c',stroke:'#f0d2c6','stroke-width':1.5,class:'hit',role:'button',tabindex:'0','data-segment':'IB','aria-label':'INNER BULL 50'});ib.onclick=e=>{e.stopPropagation();add('IB')};ib.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();add('IB')}};$('board').appendChild(svg)}
-function bullBars(ds,aim){const A=aim||hitAim;return [1,2,3].map(i=>{const a=ds.filter(d=>d.dartIndex===i),k=a.filter(d=>aimHit(d,A)).length,p=a.length?Math.round(k/a.length*1000)/10:null;return '<div class="barrow"><span class="tiny">DART '+i+'</span><div class="track"><div class="fill" style="width:'+(p??0)+'%"></div></div><span class="tiny">'+(p===null?'—':p+'%')+' <span class="muted">('+k+'/'+a.length+')</span></span></div>'}).join('')}
+function bullBars(ds,aim){const A=aim||hitAim;return [1,2,3].map(i=>{const a=thrown(ds).filter(d=>d.dartIndex===i),k=a.filter(d=>aimHit(d,A)).length,p=a.length?Math.round(k/a.length*1000)/10:null;return '<div class="barrow"><span class="tiny">DART '+i+'</span><div class="track"><div class="fill" style="width:'+(p??0)+'%"></div></div><span class="tiny">'+(p===null?'—':p+'%')+' <span class="muted">('+k+'/'+a.length+')</span></span></div>'}).join('')}
 function chart(ss){
  if(!ss.length)return '<div class="empty">—</div>';
  const ordered=ss.slice().reverse(),recent=ordered.slice(-20),scores=recent.map(s=>sum(s.darts));
@@ -944,7 +947,7 @@ function chart(ss){
 function sMetrics(ss){
  const latest=ss.slice(0,10),previous=ss.slice(10,20),avg=arr=>arr.length?Math.round(arr.reduce((n,s)=>n+sum(s.darts),0)/arr.length):null;
  const current=avg(latest),prior=avg(previous),delta=prior===null||current===null?null:current-prior;
- const darts=latest.flatMap(s=>s.darts),best=ss.length?Math.max(...ss.map(s=>sum(s.darts))):null;
+ const darts=latest.flatMap(s=>thrown(s.darts)),best=ss.length?Math.max(...ss.map(s=>sum(s.darts))):null;
  const metric=(label,value,detail)=>'<div class="panel metric"><div class="label">'+label+'</div><div class="value">'+value+'</div><div class="detail">'+detail+'</div></div>';
  return metric('直近10ゲーム平均',current??'—',latest.length+'ゲーム'+(delta===null?' / 比較データ待ち':(' / 前の10件比 '+(delta>=0?'+':'')+delta)))
  +metric('BULL率（直近10）',darts.length?rate(darts)+'%':'—',darts.filter(isBull).length+'/'+darts.length+'投')
@@ -1005,10 +1008,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-round-key]
 function allRecordedRounds(raw){
  const blocks=[];
  const sessions=store.sessions.slice().reverse();
- /* Only complete 3-dart rounds count as a round (1R/10R/20R/ALL); an unfinished round never shrinks or skews the window. */
- for(const s of sessions)for(let i=0;i<s.darts.length;i+=3){const round=s.darts.slice(i,i+3);if(round.length===3&&!excludedRounds.includes(roundKey(s,i/3)))blocks.push(round)}
- for(let i=0;i<store.active.darts.length;i+=3){const round=store.active.darts.slice(i,i+3);if(round.length===3&&!excludedRounds.includes(roundKey(store.active,i/3)))blocks.push(round)}
- return raw?blocks:blocks.filter(r=>aimOf(r[0])===effectiveAim(blocks));
+ /* A round closed by SKIP counts; only the actual darts enter analysis. An open round is excluded. */
+ for(const s of sessions)for(let i=0;i<s.darts.length;i+=3){const round=s.darts.slice(i,i+3);if(round.length===3&&!excludedRounds.includes(roundKey(s,i/3)))blocks.push(thrown(round))}
+ for(let i=0;i<store.active.darts.length;i+=3){const round=store.active.darts.slice(i,i+3);if(round.length===3&&!excludedRounds.includes(roundKey(store.active,i/3)))blocks.push(thrown(round))}
+ return raw?blocks.filter(r=>r.length):blocks.filter(r=>r.length&&aimOf(r[0])===effectiveAim(blocks));
 }
 function effectiveAim(blocks){
  const aims=[...new Set(blocks.map(r=>aimOf(r[0])))];
@@ -1075,7 +1078,7 @@ function personalRecords(){
   const ds=s.darts,rounds=Array.from({length:8},(_,i)=>ds.slice(i*3,i*3+3));
   let run=0,longest=0;
   for(const d of ds){run=isBull(d)?run+1:0;longest=Math.max(longest,run)}
-  return {score:sum(ds),bulls:ds.filter(isBull).length,inner:ds.filter(d=>d.segment==='IB').length,
+  return {score:sum(ds),bullRate:rate(thrown(ds)),bulls:ds.filter(isBull).length,inner:ds.filter(d=>d.segment==='IB').length,
    round:Math.max(...rounds.map(sum)),streak:longest,hats:rounds.filter(r=>r.every(isBull)).length,
    ton80:rounds.filter(r=>r.every(d=>d.segment==='T20')).length};
  });
@@ -1083,7 +1086,7 @@ function personalRecords(){
  const items=[
   ['HIGH SCORE',best('score'),'PTS'],
   ['BULL / GAME',best('bulls'),'HITS'],
-  ['BULL RATE',best('bulls')===null?null:Math.round(best('bulls')/24*1000)/10,'%'],
+  ['BULL RATE',best('bullRate'),'%'],
   ['INNER / GAME',best('inner'),'HITS'],
   ['BEST ROUND',best('round'),'PTS'],
   ['BULL STREAK',best('streak'),'DARTS'],
@@ -1117,7 +1120,7 @@ function previousRounds(){
  return prev.length===N?prev:null;
 }
 function orderStats(ds){
- return [1,2,3].map(i=>{const a=ds.filter(d=>d.dartIndex===i),b=a.filter(isHit).length;
+ return [1,2,3].map(i=>{const a=thrown(ds).filter(d=>d.dartIndex===i),b=a.filter(isHit).length;
   return {i,n:a.length,bulls:b,ib:a.filter(d=>d.segment==='IB').length,rate:a.length?Math.round(b/a.length*100):null,avg:a.length?Math.round(sum(a)/a.length*10)/10:null,ci:wilson(b,a.length)}});
 }
 function orderVerdict(data){
@@ -1134,7 +1137,7 @@ function renderThrowOrder(){
 }
 function dartStats(ds){
  return [1,2,3].map(i=>{
-  const a=ds.filter(d=>d.dartIndex===i),pts=a.map(aimPoint).filter(Boolean),mx=medianOf(pts.map(p=>p.x)),my=medianOf(pts.map(p=>p.y));
+  const a=thrown(ds).filter(d=>d.dartIndex===i),pts=a.map(aimPoint).filter(Boolean),mx=medianOf(pts.map(p=>p.x)),my=medianOf(pts.map(p=>p.y));
   return {i,n:a.length,np:pts.length,mx,my,off:Math.hypot(mx,my),spread:pts.length?mean(pts.map(p=>Math.hypot(p.x-mx,p.y-my))):null};
  });
 }
@@ -1177,7 +1180,7 @@ function renderBreakdown(ds){
 }
 function paceStats(rounds){
  const iv=[];
- for(const r of rounds)for(let k=1;k<3;k++){const dt=(Date.parse(r[k].timestamp)-Date.parse(r[k-1].timestamp))/1000;if(dt>0&&dt<=120)iv.push({dt,bull:isHit(r[k])})}
+ for(const r of rounds)for(let k=1;k<r.length;k++){const dt=(Date.parse(r[k].timestamp)-Date.parse(r[k-1].timestamp))/1000;if(dt>0&&dt<=120)iv.push({dt,bull:isHit(r[k])})}
  if(iv.length<6)return null;
  const med=medianOf(iv.map(x=>x.dt)),f=a=>({n:a.length,k:a.filter(x=>x.bull).length});
  return {med,fast:f(iv.filter(x=>x.dt<=med)),slow:f(iv.filter(x=>x.dt>med))};
@@ -1190,7 +1193,7 @@ function renderPace(rounds){
 }
 function renderLog(){
  const byDay=new Map();
- for(const d of all().concat(store.active.darts)){if(!d.timestamp||isNaN(Date.parse(d.timestamp)))continue;const k=dayKey(d.timestamp);byDay.set(k,(byDay.get(k)||0)+1)}
+ for(const d of all().concat(thrown(store.active.darts))){if(!d.timestamp||isNaN(Date.parse(d.timestamp)))continue;const k=dayKey(d.timestamp);byDay.set(k,(byDay.get(k)||0)+1)}
  const today=new Date(),cells=[];
  for(let i=34;i>=0;i--){const t=new Date(today.getFullYear(),today.getMonth(),today.getDate()-i),k=dayKey(t),n=byDay.get(k)||0;cells.push({k,n,t,today:i===0})}
  const level=n=>n===0?0:n<24?1:n<72?2:n<144?3:4;
@@ -1377,16 +1380,16 @@ $('rounds').innerHTML=Array.from({length:8},(_,i)=>{let d=ds.filter(x=>x.roundIn
 let r=n>0&&n%3===0?Math.min(7,n/3-1):Math.min(7,Math.floor(n/3));$('throws').innerHTML=Array.from({length:3},(_,i)=>{let d=ds[r*3+i];return '<div class="throw '+(!d&&i===n%3?'active':'')+'"><span class="tiny muted">DART '+(i+1)+'</span><b>'+(d?d.score:'—')+'</b><span class="tiny muted">'+(d?dartLabel(d):'READY')+'</span></div>'}).join('');
 $('throwlog').innerHTML=ds.slice().reverse().map((d,i)=>'<tr><td>'+(n-i)+' (R'+d.roundIndex+'-'+d.dartIndex+')</td><td>'+dartLabel(d)+'</td><td class="num">'+d.score+'</td></tr>').join('')||'<tr><td colspan="3" class="muted">まだ投球記録がありません</td></tr>';
 $('undo').disabled=!n;$('endgame').disabled=!n;
-$('resultpanel').classList.toggle('hidden',n!==24||!showResult);$('resultCompare').innerHTML=n===24?resultCompare(ds,ss):'';$('resultscore').textContent=sum(ds);$('resultbull').textContent=ds.filter(isBull).length+' / 24';$('saveResult').disabled=n!==24;
+$('resultpanel').classList.toggle('hidden',n!==24||!showResult);$('resultCompare').innerHTML=n===24?resultCompare(ds,ss):'';$('resultscore').textContent=sum(ds);$('resultbull').textContent=ds.filter(isBull).length+' / '+thrown(ds).length;$('saveResult').disabled=n!==24;
 $('miss').disabled=n===24;
-const latest=store.sessions[0];$('latestResult').innerHTML=latest?'<div class="latest-score">'+sum(latest.darts)+'</div><div class="latest-meta"><span>'+date(latest.startedAt)+'</span><span>'+(latest.status==='completed'?'24投 完走':'途中終了 '+latest.darts.length+'投')+'</span><span>BULL '+latest.darts.filter(isBull).length+' / '+latest.darts.length+'</span></div>':'<div class="empty">まだ記録がありません。PLAYで最初のゲームを始めましょう。</div>';
-$('sessions').innerHTML=store.sessions.map(x=>'<tr><td>'+date(x.startedAt)+'</td><td>'+(x.status==='completed'?'完走':'途中終了')+'</td><td>'+sum(x.darts)+'</td><td>'+x.darts.filter(isBull).length+'</td><td>'+x.darts.length+'</td><td><button data-detail="'+esc(x.id)+'">詳細</button></td></tr>').join('')||'<tr><td colspan="6" class="muted">まだ履歴がありません。PLAYから練習を始めましょう。</td></tr>';
+const latest=store.sessions[0];$('latestResult').innerHTML=latest?'<div class="latest-score">'+sum(latest.darts)+'</div><div class="latest-meta"><span>'+date(latest.startedAt)+'</span><span>'+(latest.status==='completed'?thrown(latest.darts).length+'投 完走':'途中終了 '+thrown(latest.darts).length+'投')+'</span><span>BULL '+latest.darts.filter(isBull).length+' / '+thrown(latest.darts).length+'</span></div>':'<div class="empty">まだ記録がありません。PLAYで最初のゲームを始めましょう。</div>';
+$('sessions').innerHTML=store.sessions.map(x=>'<tr><td>'+date(x.startedAt)+'</td><td>'+(x.status==='completed'?'完走':'途中終了')+'</td><td>'+sum(x.darts)+'</td><td>'+x.darts.filter(isBull).length+'</td><td>'+thrown(x.darts).length+'</td><td><button data-detail="'+esc(x.id)+'">詳細</button></td></tr>').join('')||'<tr><td colspan="6" class="muted">まだ履歴がありません。PLAYから練習を始めましょう。</td></tr>';
 document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{viewId=b.dataset.detail;renderDetail()});if(store.sessions.length&&!store.sessions.some(x=>x.id===viewId))viewId=store.sessions[0].id;renderDetail();
 $('bindinglog').textContent=Object.entries(store.bindings).map(([k,v])=>k+' → '+label(v)).join('\n')||'割当なし';
 }
 function resultCompare(ds,ss){
  if(!ss.length)return '<div class="cmp-first">FIRST GAME — ここが基準になります</div>';
- const sc=sum(ds),scores=ss.map(x=>sum(x.darts)),avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length),best=Math.max(...scores),rank=scores.filter(x=>x>sc).length+1,A=curAim(),rt=x=>x.length?x.filter(q=>aimHit(q,A)).length/x.length*100:0,br=rt(ds),pbr=Math.round(ss.reduce((a,x)=>a+rt(x.darts),0)/ss.length*10)/10;
+ const sc=sum(ds),scores=ss.map(x=>sum(x.darts)),avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length),best=Math.max(...scores),rank=scores.filter(x=>x>sc).length+1,A=curAim(),rt=x=>{const a=thrown(x);return a.length?a.filter(q=>aimHit(q,A)).length/a.length*100:0},br=rt(ds),pbr=Math.round(ss.reduce((a,x)=>a+rt(x.darts),0)/ss.length*10)/10;
  const d=(v,u)=>'<b class="'+(v>0?'up':v<0?'down':'')+'">'+(v>0?'▲ +':v<0?'▼ ':'± ')+(v<0?v:v===0?0:v)+(u||'')+'</b>';
  const r=Math.round((br-pbr)*10)/10;
  return '<div class="cmp-grid"><div><span>VS AVG '+avg+'</span>'+d(sc-avg)+'</div><div><span>VS BEST '+best+'</span>'+d(sc-best)+'</div><div><span>RANK</span><b>'+rank+' / '+(scores.length+1)+'</b></div><div><span>'+A+' RATE vs AVG</span>'+d(r,'pt')+'</div></div>'+(sc>best?'<div class="cmp-new">NEW PERSONAL BEST!</div>':'');
@@ -1395,7 +1398,7 @@ function renderDetail(){let s=store.sessions.find(x=>x.id===viewId);if(!s){$('se
 function download(content,filename,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('exportjson').onclick=()=>download(JSON.stringify({schemaVersion:1,sessions:store.sessions,active:store.active,settings:{bindings:store.bindings,calibrationKeys:calibrationKeys(),calibrationCompletedAt:store.calibrationCompletedAt||null,goalScore:store.goalScore||null,aimTarget:curAim()},myDarts:sanitizeMyDarts(myDarts)},null,2),'darts-training-lab-backup.json','application/json');
 $('exportcsv').onclick=()=>{let rows=[['session_id','started_at','status','round','dart','timestamp','segment','score','source','zone','aim'],...store.sessions.flatMap(s=>s.darts.map(d=>[s.id,s.startedAt,s.status,d.roundIndex,d.dartIndex,d.timestamp,d.segment,d.score,d.inputSource,d.zone||'',aimOf(d)]))];download('\ufeff'+rows.map(r=>r.join(',')).join('\r\n'),'darts-training-lab-throws.csv','text/csv;charset=utf-8')};
-function validDart(d){return d&&typeof d==='object'&&typeof d.id==='string'&&Number.isInteger(d.roundIndex)&&d.roundIndex>=1&&d.roundIndex<=8&&Number.isInteger(d.dartIndex)&&d.dartIndex>=1&&d.dartIndex<=3&&typeof d.segment==='string'&&/^(S|D|T)([1-9]|1[0-9]|20)$|^(OB|IB|MISS)$/.test(d.segment)&&d.score===points(d.segment)}
+function validDart(d){return d&&typeof d==='object'&&typeof d.id==='string'&&Number.isInteger(d.roundIndex)&&d.roundIndex>=1&&d.roundIndex<=8&&Number.isInteger(d.dartIndex)&&d.dartIndex>=1&&d.dartIndex<=3&&typeof d.segment==='string'&&/^(S|D|T)([1-9]|1[0-9]|20)$|^(OB|IB|MISS|SKIP)$/.test(d.segment)&&d.score===points(d.segment)}
 function validSession(s){return s&&typeof s.id==='string'&&typeof s.startedAt==='string'&&['completed','abandoned'].includes(s.status)&&Array.isArray(s.darts)&&s.darts.length<=24&&s.darts.every((d,i)=>validDart(d)&&d.roundIndex===Math.floor(i/3)+1&&d.dartIndex===i%3+1)&&(s.status!=='completed'||s.darts.length===24)}
 function restoreSettings(st){
  if(!st||typeof st!=='object')return false;
@@ -1624,25 +1627,45 @@ function phoneUi(){
  const n=phone.log.length,last=phone.log[n-1];
  $('phoneStatus').textContent=phoneRt.state+(on?' · 受信 '+n+'件':'');
  $('phoneLast').textContent=last?phoneSegLabel(last.seg):'—';
- $('phoneLog').textContent=n?phone.log.slice(-12).reverse().map(e=>new Date(e.at).toTimeString().slice(0,8)+'  '+phoneSegLabel(e.seg).padEnd(10)+(e.play?'  → PLAY':e.skip==='break'?'  × 休憩中':'')).join('\n'):'まだ届いていません'}
+ $('phoneLog').textContent=n?phone.log.slice(-12).reverse().map(e=>new Date(e.at).toTimeString().slice(0,8)+'  '+phoneSegLabel(e.seg).padEnd(10)+(e.play?'  → PLAY':e.skip==='break'?'  × 休憩中':e.skip==='duplicate'?'  × 二重入力':'')).join('\n'):'まだ届いていません'}
 function phoneSetState(s){phoneRt.state=s;phoneUi()}
-/* One throw from the phone into PLAY. The phone is the source of truth, so a round break or a finished game never drops a dart. */
-function phoneApply(seg){
- if(seg==='START'){board200sStart();return}
- if(seg==='CHANGE'){board200sChange();return}
- const segment=seg.startsWith('S')?seg.slice(0,-1):seg;
- if(roundBreakUntil>Date.now()||achievementDelayTimer!==null){noteIgnoredHit();board200sStatus('PHONE：休憩中のため無視 '+label(segment));return false}
- if(store.active.darts.length>=24)confirmResult();
- if(store.active.darts.length>=24)return;
+/* PHONE LINK inputs use the originating device's timestamp, not delivery time. */
+const PHONE_REHIT_MS=200;
+function phoneRedBreak(){
+ const ds=store.active.darts,n=ds.length;
+ if(n>=24||n%3===0)return 'not-in-round';
  if(!$('play').classList.contains('active'))changeTab('play');
- add(segment,'phone',seg);
- board200sStatus('PHONE：'+label(segment)+' / '+points(segment)+'点');return true}
+ const round=Math.floor(n/3)+1,rd=ds.slice((round-1)*3);
+ while(ds.length%3!==0)ds.push({id:id(),sessionId:store.active.id,roundIndex:round,dartIndex:ds.length%3+1,timestamp:new Date().toISOString(),segment:'SKIP',zone:null,score:0,inputSource:'phone',aim:curAim(),corrected:false});
+ showResult=ds.length===24;
+ persist();render();
+ if(ds.length<24){beginRoundBreak(round,sum(rd),rd);playSound('cooldown')}
+ board200sStatus('PHONE：CHANGE · 残り'+(3-rd.length)+'投をSKIP');
+ return null;
+}
+function phoneApply(seg,at){
+ if(seg==='START'){board200sStart();return null}
+ if(roundBreakUntil>Date.now()||achievementDelayTimer!==null){
+  if(seg!=='CHANGE'){noteIgnoredHit();board200sStatus('PHONE：休憩中のため無視')}
+  return 'break';
+ }
+ if(seg==='CHANGE')return phoneRedBreak();
+ const segment=seg.startsWith('S')?seg.slice(0,-1):seg;
+ const last=store.active.darts.slice().reverse().find(d=>d.inputSource==='phone'&&Number.isFinite(d.phoneAt));
+ if(last&&at-last.phoneAt<PHONE_REHIT_MS)return 'duplicate';
+ if(store.active.darts.length>=24)confirmResult();
+ if(store.active.darts.length>=24)return 'finished';
+ if(!$('play').classList.contains('active'))changeTab('play');
+ add(segment,'phone',seg,at);
+ board200sStatus('PHONE：'+label(segment)+' / '+points(segment)+'点');
+ return null;
+}
 function phoneReceive(list,live){
  const fresh=list.filter(d=>d&&typeof d.id==='string'&&!phoneRt.seen.has(d.id)&&PHONE_SEGS.has(d.seg)&&Number.isFinite(d.t)).sort((a,b)=>a.t-b.t||(a.n||0)-(b.n||0));
  for(const d of fresh){
   phoneRt.seen.add(d.id);
   const e={id:d.id,seg:d.seg,t:d.t,at:Date.now(),play:false};
-  if(live&&phone.toPlay){try{e.play=phoneApply(d.seg)!==false;if(!e.play)e.skip='break'}catch(err){recordError('phone',err)}}
+  if(live&&phone.toPlay){try{const reason=phoneApply(d.seg,d.t);e.play=!reason;if(reason)e.skip=reason}catch(err){recordError('phone',err)}}
   phone.log.push(e);phone.lastT=Math.max(phone.lastT,d.t)}
  if(phone.log.length>PHONE_LOG_MAX)phone.log=phone.log.slice(-PHONE_LOG_MAX);
  if(fresh.length){phoneSave();if(!live)toast('PHONE：未受信の '+fresh.length+'件を記録（PLAYには反映しません）')}
