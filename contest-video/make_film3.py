@@ -55,6 +55,10 @@ NOTE_REAL = text_layer([("実写：自宅のダーツ台", MUTED)], 1840 - 290, 
 NOTE_REAL2 = text_layer([("実写：自宅のダーツ台", (230, 230, 230))], 1840 - 290, 60, 26)
 DUR_REAL = CUT + 1.45
 
+# 唐川さんの判断（12/6）：画面下の注意書きは入れない
+_EMPTY = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+NOTE_REAL = NOTE_REAL2 = f2.NOTE_R = f1.NOTE = _EMPTY
+
 def scene_real(t):
     if t < CUT:
         f = BG.copy()
